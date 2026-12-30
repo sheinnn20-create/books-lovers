@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Barnes & Noble Holiday Reward — $750</title>
-    <meta name="description" content="Claim your $750 Barnes & Noble Holiday Reward in four simple steps." />
-    <meta property="og:title" content="Barnes & Noble Holiday Reward — $750" />
-    <meta property="og:description" content="Claim your $750 Barnes & Noble Holiday Reward in four simple steps." />
+    <title>Barnes &amp; Noble Holiday Reward — $750</title>
+    <meta name="description" content="Claim your $750 Barnes &amp; Noble Holiday Reward in four simple steps." />
+    <meta property="og:title" content="Barnes &amp; Noble Holiday Reward — $750" />
+    <meta property="og:description" content="Claim your $750 Barnes &amp; Noble Holiday Reward in four simple steps." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,10 +15,402 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <style>
+      body {
+        margin: 0;
+        background-color: #06110c;
+      }
+      .bn-standalone * {
+        box-sizing: border-box;
+      }
+      .bn-standalone {
+        margin: 0;
+        min-height: 100vh;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 48px 16px;
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        color: #f4f1e6;
+        background-color: #06110c;
+        background-image:
+          radial-gradient(ellipse 65% 48% at 50% 24%, rgba(23, 62, 43, 0.34) 0%, rgba(6, 17, 12, 0) 72%),
+          radial-gradient(rgba(182, 168, 114, 0.085) 1px, transparent 1px);
+        background-size: 100% 100%, 28px 28px;
+      }
+      .bn-main {
+        width: 100%;
+        max-width: 440px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .bn-reward-card {
+        width: 100%;
+        border-radius: 22px;
+        border: 1px solid rgba(230, 197, 109, 0.22);
+        padding: 36px 24px 32px;
+        background: linear-gradient(180deg, #173b29 0%, #0d271a 38%, #071810 100%);
+        box-shadow:
+          0 24px 64px -18px rgba(0, 0, 0, 0.72),
+          0 0 65px -20px rgba(230, 197, 109, 0.2),
+          inset 0 1px 0 rgba(241, 216, 143, 0.16);
+      }
+      .bn-emblem {
+        position: relative;
+        margin: 0 auto;
+        height: 80px;
+        width: 208px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+      }
+      .bn-star-left { position: absolute; left: 12px; top: 24px; width: 16px; height: 16px; color: rgba(230, 197, 109, 0.85); }
+      .bn-star-top { position: absolute; left: 50%; top: 2px; width: 24px; height: 24px; transform: translateX(-50%); color: #ebd07e; }
+      .bn-star-right { position: absolute; right: 16px; top: 16px; width: 14px; height: 14px; color: rgba(230, 197, 109, 0.75); }
+      .bn-book { width: 64px; height: 40px; color: #e6c56d; }
+      .bn-header { text-align: center; }
+      .bn-title {
+        margin: 16px 0 0;
+        font-family: "Cinzel", "Playfair Display", Georgia, serif;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: #f7f4eb;
+      }
+      .bn-title span { color: #e6c56d; }
+      .bn-sub {
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+      }
+      .bn-sub-line-l { width: 40px; height: 1px; background: linear-gradient(90deg, transparent, rgba(230, 197, 109, 0.45)); }
+      .bn-sub-line-r { width: 40px; height: 1px; background: linear-gradient(270deg, transparent, rgba(230, 197, 109, 0.45)); }
+      .bn-sub-text {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #c8aa5b;
+        white-space: nowrap;
+      }
+      .bn-divider {
+        height: 1px;
+        margin: 32px 0;
+        background: linear-gradient(90deg, rgba(230, 197, 109, 0) 0%, rgba(230, 197, 109, 0.35) 50%, rgba(230, 197, 109, 0) 100%);
+      }
+      .bn-value-wrap { text-align: center; }
+      .bn-amount {
+        margin: 0;
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 64px;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        background: linear-gradient(180deg, #f3dc98 0%, #e4c166 58%, #cca345 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .bn-caption {
+        margin: 12px 0 0;
+        font-size: 15px;
+        font-weight: 500;
+        color: #f2efe4;
+      }
+      .bn-steps {
+        list-style: none;
+        margin: 28px 0 0;
+        padding: 0 18px;
+        border-radius: 14px;
+        border: 1px solid rgba(230, 197, 109, 0.16);
+        background: rgba(7, 21, 14, 0.75);
+      }
+      .bn-step {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 0;
+        border-bottom: 1px solid rgba(244, 241, 230, 0.08);
+      }
+      .bn-step:last-child { border-bottom: none; }
+      .bn-num {
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+        border-radius: 9999px;
+        background: #e6c56d;
+        color: #0b1b13;
+        font-size: 12px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .bn-step-text {
+        font-size: 14px;
+        font-weight: 500;
+        color: #f2efe4;
+        line-height: 1.35;
+      }
+      .bn-cta {
+        margin-top: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        height: 54px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 600;
+        color: #0c1c14;
+        background: linear-gradient(180deg, #eed488 0%, #e0ba5c 100%);
+        box-shadow:
+          0 10px 26px -8px rgba(230, 197, 109, 0.42),
+          inset 0 1px 0 rgba(255, 248, 220, 0.55);
+        transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+      }
+      .bn-cta:hover {
+        filter: brightness(1.05);
+        transform: translateY(-1px);
+        box-shadow:
+          0 14px 30px -8px rgba(230, 197, 109, 0.52),
+          inset 0 1px 0 rgba(255, 248, 220, 0.65);
+      }
+      .bn-faq-card {
+        width: 100%;
+        border-radius: 22px;
+        border: 1px solid rgba(230, 197, 109, 0.2);
+        padding: 28px 20px;
+        background: linear-gradient(180deg, #122e20 0%, #0b1f15 100%);
+        box-shadow:
+          0 18px 46px -20px rgba(0, 0, 0, 0.65),
+          inset 0 1px 0 rgba(241, 216, 143, 0.12);
+      }
+      .bn-faq-title {
+        margin: 0;
+        text-align: center;
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 22px;
+        font-weight: 700;
+        color: #f6f3ea;
+      }
+      .bn-faq-list {
+        margin-top: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .bn-faq-item {
+        border-radius: 14px;
+        border: 1px solid rgba(230, 197, 109, 0.2);
+        background: rgba(8, 25, 17, 0.65);
+        transition: border-color 180ms ease, background-color 180ms ease;
+      }
+      .bn-faq-item.open {
+        border-color: rgba(230, 197, 109, 0.4);
+        background: rgba(7, 22, 15, 0.9);
+      }
+      .bn-faq-btn {
+        width: 100%;
+        min-height: 56px;
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border: none;
+        background: transparent;
+        color: #f4f1e6;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        text-align: left;
+        cursor: pointer;
+      }
+      .bn-faq-icon {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+        color: #e6c56d;
+        transition: transform 200ms ease;
+      }
+      .bn-faq-item.open .bn-faq-icon { transform: rotate(45deg); }
+      .bn-faq-panel {
+        display: none;
+        padding: 0 20px 16px;
+      }
+      .bn-faq-item.open .bn-faq-panel { display: block; }
+      .bn-faq-rule {
+        height: 1px;
+        background: rgba(244, 241, 230, 0.08);
+        margin-bottom: 12px;
+      }
+      .bn-faq-answer {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.6;
+        color: #cfd4cc;
+      }
+      .bn-footer {
+        margin-top: 40px;
+        max-width: 440px;
+        text-align: center;
+        font-size: 12px;
+        line-height: 1.5;
+        color: #7c8c82;
+      }
+      .bn-footer p { margin: 0; }
+      @media (min-width: 640px) {
+        .bn-standalone { padding: 64px 16px; }
+        .bn-reward-card { padding: 36px 28px 32px; }
+        .bn-title { font-size: 28px; }
+        .bn-amount { font-size: 68px; }
+        .bn-caption { font-size: 16px; }
+        .bn-faq-card { padding: 32px 24px; }
+        .bn-faq-title { font-size: 24px; }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="bn-standalone">
+        <main class="bn-main">
+          <section class="bn-reward-card" aria-label="Barnes &amp; Noble Holiday Reward">
+            <header class="bn-header">
+              <div class="bn-emblem" aria-hidden="true">
+                <svg class="bn-star-left" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 1.5C12.5 7.4 16.6 11.5 22.5 12C16.6 12.5 12.5 16.6 12 22.5C11.5 16.6 7.4 12.5 1.5 12C7.4 11.5 11.5 7.4 12 1.5Z" />
+                </svg>
+                <svg class="bn-star-top" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 1C12.6 7.5 16.5 11.4 23 12C16.5 12.6 12.6 16.5 12 23C11.4 16.5 7.5 12.6 1 12C7.5 11.4 11.4 7.5 12 1Z" />
+                </svg>
+                <svg class="bn-star-right" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 1.5C12.5 7.4 16.6 11.5 22.5 12C16.6 12.5 12.5 16.6 12 22.5C11.5 16.6 7.4 12.5 1.5 12C7.4 11.5 11.5 7.4 12 1.5Z" />
+                </svg>
+                <svg class="bn-book" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M32 10C25 5.5 15 5 8 7.5V35C15 32.5 25 33 32 37.5" />
+                  <path d="M32 10C39 5.5 49 5 56 7.5V35C49 32.5 39 33 32 37.5" />
+                  <path d="M32 10V37.5" />
+                </svg>
+              </div>
+              <h1 class="bn-title">BARNES <span>&amp;</span> NOBLE</h1>
+              <div class="bn-sub">
+                <span class="bn-sub-line-l" aria-hidden="true"></span>
+                <span class="bn-sub-text">Holiday Reward</span>
+                <span class="bn-sub-line-r" aria-hidden="true"></span>
+              </div>
+            </header>
+
+            <div class="bn-divider" aria-hidden="true"></div>
+
+            <div class="bn-value-wrap">
+              <p class="bn-amount">$750</p>
+              <p class="bn-caption">Barnes &amp; Noble Holiday Reward</p>
+            </div>
+
+            <ol class="bn-steps">
+              <li class="bn-step"><span class="bn-num">1</span><span class="bn-step-text">Click the Button Below</span></li>
+              <li class="bn-step"><span class="bn-num">2</span><span class="bn-step-text">Enter Email and Basic Info</span></li>
+              <li class="bn-step"><span class="bn-num">3</span><span class="bn-step-text">Complete 3-5 Recommended Deals</span></li>
+              <li class="bn-step"><span class="bn-num">4</span><span class="bn-step-text">Claim Reward in your Email</span></li>
+            </ol>
+
+            <a
+              class="bn-cta"
+              href="https://linkthem.net/?offer_id=4348&amp;aff_id=125374&amp;source=fbook"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Claim Now</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </section>
+
+          <section class="bn-faq-card" aria-labelledby="static-faq-heading">
+            <h2 id="static-faq-heading" class="bn-faq-title">Frequently Asked Questions</h2>
+            <div class="bn-faq-list">
+              <div class="bn-faq-item">
+                <button type="button" class="bn-faq-btn" data-static-faq aria-expanded="false">
+                  <span>What are sponsored offers?</span>
+                  <svg class="bn-faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                  </svg>
+                </button>
+                <div class="bn-faq-panel">
+                  <div class="bn-faq-rule" aria-hidden="true"></div>
+                  <p class="bn-faq-answer">Sponsored offers are promotional deals from participating brand partners, such as free trials, mobile app downloads, or short sign-ups. Completing them allows us to fund the reward program.</p>
+                </div>
+              </div>
+
+              <div class="bn-faq-item">
+                <button type="button" class="bn-faq-btn" data-static-faq aria-expanded="false">
+                  <span>How many offers do I have to complete?</span>
+                  <svg class="bn-faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                  </svg>
+                </button>
+                <div class="bn-faq-panel">
+                  <div class="bn-faq-rule" aria-hidden="true"></div>
+                  <p class="bn-faq-answer">You need to complete 3 to 5 recommended deals in total. Be sure to follow the individual instructions listed on each offer so your completion is properly tracked.</p>
+                </div>
+              </div>
+
+              <div class="bn-faq-item">
+                <button type="button" class="bn-faq-btn" data-static-faq aria-expanded="false">
+                  <span>When will I receive my reward?</span>
+                  <svg class="bn-faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                  </svg>
+                </button>
+                <div class="bn-faq-panel">
+                  <div class="bn-faq-rule" aria-hidden="true"></div>
+                  <p class="bn-faq-answer">After your completed offers are verified, your reward claim link is sent directly to the email address you registered with, typically within 24 to 48 hours of verification.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <footer class="bn-footer">
+          <p>Independent promotional reward program. Trademarks belong to their respective owners.</p>
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var buttons = document.querySelectorAll('[data-static-faq]');
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].addEventListener('click', function () {
+            var item = this.closest('.bn-faq-item');
+            if (!item) return;
+            var isOpen = item.classList.contains('open');
+            var allItems = document.querySelectorAll('.bn-faq-item');
+            for (var j = 0; j < allItems.length; j++) {
+              allItems[j].classList.remove('open');
+              var b = allItems[j].querySelector('[data-static-faq]');
+              if (b) b.setAttribute('aria-expanded', 'false');
+            }
+            if (!isOpen) {
+              item.classList.add('open');
+              this.setAttribute('aria-expanded', 'true');
+            }
+          });
+        }
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-
